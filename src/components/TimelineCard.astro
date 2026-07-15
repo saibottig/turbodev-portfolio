@@ -1,0 +1,82 @@
+---
+import { ArrowRight, Building2, CalendarRange, GitBranch } from '@lucide/astro';
+import type { Project } from '../data/projects';
+import { useTranslations, localizedPath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const href = localizedPath('project', lang, project.slug);
+---
+
+<li class="group relative pb-12 pl-8 last:pb-0 sm:pl-10">
+  <!-- Timeline rail + node -->
+  <span
+    class="absolute top-2 bottom-0 left-[5px] w-px bg-zinc-300 group-last:hidden dark:bg-zinc-800"
+    aria-hidden="true"></span>
+  <span
+    class="absolute top-1.5 left-0 size-[11px] rounded-full border-2 border-accent-500 bg-zinc-50 dark:border-accent-400 dark:bg-zinc-950"
+    aria-hidden="true"></span>
+
+  <article
+    class="rounded-xl border border-zinc-200 bg-white/60 p-6 transition hover:border-accent-500/40 hover:shadow-lg hover:shadow-accent-500/5 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-accent-400/40"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <h3 class="flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+        <Building2 class="size-4.5 text-accent-600 dark:text-accent-400" aria-hidden="true" />
+        {project.company[lang]}
+      </h3>
+      <p class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
+        <CalendarRange class="size-3.5" aria-hidden="true" />
+        {project.period}
+      </p>
+    </div>
+
+    <p class="mt-1 text-sm font-medium text-accent-700 dark:text-accent-300">{project.role[lang]}</p>
+    <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{project.summary[lang]}</p>
+
+    {
+      project.segments && (
+        <div class="mt-5">
+          <h4 class="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+            <GitBranch class="size-3.5" aria-hidden="true" />
+            {t('experience.segments')}
+          </h4>
+          <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+            {project.segments.map((segment) => (
+              <li class="rounded-lg border border-zinc-200 bg-zinc-100/60 px-3.5 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/60">
+                <p class="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+                  {segment.name[lang]}
+                  <span class="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">{segment.period}</span>
+                </p>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">{segment.focus[lang]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    <ul class="mt-5 flex flex-wrap gap-1.5" aria-label={t('experience.techStack')}>
+      {
+        project.tech.map((tag) => (
+          <li class="rounded border border-zinc-200 bg-zinc-100/80 px-2 py-0.5 font-mono text-[0.6875rem] text-zinc-600 dark:border-zinc-700/80 dark:bg-zinc-800/60 dark:text-zinc-400">
+            {tag}
+          </li>
+        ))
+      }
+    </ul>
+
+    <a
+      href={href}
+      class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700 transition hover:gap-2.5 dark:text-accent-400"
+    >
+      {t('experience.viewProject')}: {project.company[lang]}
+      <ArrowRight class="size-4" aria-hidden="true" />
+    </a>
+  </article>
+</li>

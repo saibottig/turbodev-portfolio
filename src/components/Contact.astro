@@ -1,0 +1,55 @@
+---
+import { Mail, CalendarCheck, MapPin } from '@lucide/astro';
+import SectionHeading from './SectionHeading.astro';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// TODO: replace with the final public contact address before go-live.
+const email = 'kontakt@tobias-woelk.dev';
+---
+
+<section
+  id="contact"
+  class="scroll-mt-20 border-t border-zinc-200/60 bg-zinc-100/40 dark:border-zinc-800/60 dark:bg-zinc-900/20"
+>
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <SectionHeading index="05" title={t('contact.title')} subtitle={t('contact.subtitle')} />
+
+    <div class="mt-10 flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
+      <dl class="grid gap-4 sm:grid-cols-2">
+        <div class="flex items-center gap-3">
+          <CalendarCheck class="size-5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <div>
+            <dt class="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+              {t('contact.availabilityLabel')}
+            </dt>
+            <dd class="text-sm font-medium text-zinc-800 dark:text-zinc-200">{t('contact.availability')}</dd>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <MapPin class="size-5 shrink-0 text-accent-600 dark:text-accent-400" aria-hidden="true" />
+          <div>
+            <dt class="text-xs font-semibold tracking-wide text-zinc-500 uppercase dark:text-zinc-400">
+              {t('contact.locationLabel')}
+            </dt>
+            <dd class="text-sm font-medium text-zinc-800 dark:text-zinc-200">{t('contact.location')}</dd>
+          </div>
+        </div>
+      </dl>
+
+      <a
+        href={`mailto:${email}`}
+        class="inline-flex items-center gap-2 rounded-lg bg-accent-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent-600/20 transition hover:bg-accent-500 dark:bg-accent-500 dark:text-zinc-950 dark:hover:bg-accent-400"
+      >
+        <Mail class="size-4" aria-hidden="true" />
+        {t('contact.cta')}
+      </a>
+    </div>
+  </div>
+</section>

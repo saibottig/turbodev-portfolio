@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "Tobias Woelk — Senior Software Engineer & Technical Lead",
+    "description": "Senior Software Engineer mit 8 Jahren Erfahrung in KRITIS-Umfeldern und skalierbaren Backend-Architekturen. Java, Spring Boot, Kubernetes. 100% Remote oder Münster.",
+    "ogLocale": "de_DE"
+  },
+  "nav": {
+    "skills": "Skills",
+    "lab": "Tech-Lab",
+    "experience": "Projekterfahrung",
+    "education": "Ausbildung",
+    "contact": "Kontakt",
+    "skipToContent": "Zum Inhalt springen",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "switchLanguage": "Switch to English",
+    "toggleTheme": "Farbschema wechseln",
+    "backToHome": "Zurück zur Startseite"
+  },
+  "hero": {
+    "name": "Tobias Woelk",
+    "role": "Senior Software Engineer / Technical Lead / IT Consultant",
+    "pitch": "Als Senior Software Engineer mit 8 Jahren Erfahrung bringe ich tiefgreifende Expertise in hochregulierten KRITIS-Umfeldern und skalierbaren Backend-Architekturen mit. Ich stehe für technische Verlässlichkeit, Clean Code und die Lösung komplexer Herausforderungen.",
+    "focusItems": [
+      "Enterprise Backend-Architekturen",
+      "KRITIS-Umgebungen",
+      "AI-gestützte Workflows"
+    ],
+    "ctaProjects": "Projekte ansehen",
+    "ctaContact": "Kontakt aufnehmen",
+    "availability": "Vollzeit · Ab sofort verfügbar",
+    "availabilitySince": "Seit 1. Juni 2026",
+    "workPreference": "100% Remote oder Münster (Westfalen)"
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Technologie-Stack und Methoden aus 8 Jahren Enterprise-Softwareentwicklung.",
+    "categories": {
+      "backend": {
+        "title": "Backend Development & Architecture",
+        "items": ["Java (17/21)", "Spring Boot", "Kotlin", "Microservices", "REST APIs", "Hexagonale Architektur", "Spring Security"]
+      },
+      "cloud": {
+        "title": "Cloud, DevOps & Methoden",
+        "items": ["OpenShift", "Docker", "Kubernetes", "CI/CD-Pipelines", "SQL", "Camunda BPMN"]
+      },
+      "leadership": {
+        "title": "Technical Leadership & Mentoring",
+        "items": ["Technische Leitung", "Enterprise-Architektur-Strategie", "Clean-Code-Prinzipien", "Mentoring", "Scrum", "Kanban", "SAFe"]
+      },
+      "modern": {
+        "title": "Moderner Fokus",
+        "items": ["AI-gestützte Entwicklungs-Workflows"]
+      }
+    }
+  },
+  "lab": {
+    "title": "Tech-Lab",
+    "subtitle": "Keine Buzzwords — laufende Prozesse: interaktive Simulationen aus meinem Arbeitsalltag. Starten, beobachten, Fehler injizieren.",
+    "agent": {
+      "title": "agentic-workflow.sim",
+      "description": "Ein Multi-Agenten-Workflow, wie ich ihn in AI-gestützten Entwicklungsprozessen einsetze: Ein Planner zerlegt die Aufgabe, Tools führen aus, ein Reviewer prüft das Ergebnis. Szenario wählen und Lauf starten.",
+      "scenarioLabel": "Szenario",
+      "scenarios": {
+        "onboarding": "Institut onboarden",
+        "triage": "Batch-Fehler analysieren",
+        "irba": "IRBA-Variante berechnen"
+      },
+      "run": "Ausführen",
+      "reset": "Zurücksetzen",
+      "status": { "idle": "bereit", "running": "läuft", "done": "fertig" },
+      "nodes": {
+        "request": "Anfrage",
+        "planner": "Planner",
+        "db": "SQL",
+        "rest": "REST",
+        "camunda": "Camunda",
+        "validator": "Validator",
+        "reviewer": "Reviewer"
+      }
+    },
+    "batch": {
+      "title": "nightly-batch.monitor",
+      "description": "Mock-Visualisierung einer nächtlichen Batch-Verarbeitung, wie sie in Kernbanksystemen läuft: Datensätze durchlaufen Verarbeitungsstationen, fehlerhafte Sätze landen in der Dead-Letter-Queue und werden automatisch erneut eingespielt.",
+      "start": "Start",
+      "pause": "Pause",
+      "inject": "Fehler injizieren",
+      "reset": "Zurücksetzen",
+      "stats": { "processed": "Verarbeitet", "errors": "Fehler", "retries": "Retries", "throughput": "Durchsatz" },
+      "stages": ["Extract", "Validate", "Transform", "Post"],
+      "dlq": "Dead-Letter-Queue",
+      "jobsTitle": "Nightly Jobs",
+      "jobStatus": { "queued": "wartet", "running": "läuft", "done": "fertig" },
+      "reducedMotion": "Animationen sind gemäß Ihrer Systemeinstellung reduziert — die Kennzahlen aktualisieren sich weiterhin."
+    }
+  },
+  "experience": {
+    "title": "Projekterfahrung",
+    "subtitle": "Chronologische Übersicht meiner Projekte und Engagements — jedes Projekt im Detail auf der eigenen Unterseite.",
+    "viewProject": "Projektdetails",
+    "role": "Rolle",
+    "tasks": "Aufgaben",
+    "highlights": "Highlights",
+    "techStack": "Tech-Stack",
+    "segments": "Projektabschnitte",
+    "period": "Zeitraum",
+    "current": "Aktuell",
+    "visualizationPending": "Interaktive technische Visualisierung — in Arbeit."
+  },
+  "education": {
+    "title": "Ausbildung & Zertifizierungen",
+    "degree": "Bachelor of Science (B.Sc.) Informatik",
+    "institution": "Universität Münster",
+    "year": "Abschluss 2018",
+    "certificationsTitle": "Zertifizierungen",
+    "certificationsPlaceholder": "Weitere Zertifizierungen auf Anfrage."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "subtitle": "Sie suchen Verstärkung für Ihr Projekt? Ich freue mich auf Ihre Nachricht.",
+    "cta": "E-Mail schreiben",
+    "availabilityLabel": "Verfügbarkeit",
+    "availability": "Vollzeit · Ab sofort",
+    "locationLabel": "Arbeitsmodell",
+    "location": "100% Remote oder Münster (Westfalen)"
+  },
+  "footer": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "rights": "Alle Rechte vorbehalten."
+  },
+  "legal": {
+    "imprintTitle": "Impressum",
+    "privacyTitle": "Datenschutzerklärung"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "message": "Die angeforderte Seite existiert nicht oder wurde verschoben."
+  }
+}

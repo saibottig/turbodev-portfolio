@@ -1,0 +1,49 @@
+---
+import { GraduationCap, Award } from '@lucide/astro';
+import SectionHeading from './SectionHeading.astro';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="education" class="scroll-mt-20">
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <SectionHeading index="04" title={t('education.title')} />
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      <article
+        class="rounded-xl border border-zinc-200 bg-white/60 p-6 dark:border-zinc-800 dark:bg-zinc-900/40"
+      >
+        <div class="flex items-start gap-4">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-500/10 text-accent-600 dark:text-accent-400">
+            <GraduationCap class="size-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="font-semibold text-zinc-900 dark:text-zinc-100">{t('education.degree')}</h3>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{t('education.institution')}</p>
+            <p class="mt-1 font-mono text-xs text-zinc-500 dark:text-zinc-500">{t('education.year')}</p>
+          </div>
+        </div>
+      </article>
+
+      <article
+        class="rounded-xl border border-dashed border-zinc-300 bg-transparent p-6 dark:border-zinc-700"
+      >
+        <div class="flex items-start gap-4">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-zinc-500/10 text-zinc-500 dark:text-zinc-400">
+            <Award class="size-5" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="font-semibold text-zinc-900 dark:text-zinc-100">{t('education.certificationsTitle')}</h3>
+            <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{t('education.certificationsPlaceholder')}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

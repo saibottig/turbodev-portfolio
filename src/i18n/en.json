@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "title": "Tobias Woelk — Senior Software Engineer & Technical Lead",
+    "description": "Senior Software Engineer with 8 years of experience in KRITIS environments and scalable backend architectures. Java, Spring Boot, Kubernetes. 100% remote or Münster, Germany.",
+    "ogLocale": "en_US"
+  },
+  "nav": {
+    "skills": "Skills",
+    "lab": "Tech Lab",
+    "experience": "Experience",
+    "education": "Education",
+    "contact": "Contact",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Zur deutschen Version wechseln",
+    "toggleTheme": "Toggle color scheme",
+    "backToHome": "Back to home"
+  },
+  "hero": {
+    "name": "Tobias Woelk",
+    "role": "Senior Software Engineer / Technical Lead / IT Consultant",
+    "pitch": "As a Senior Software Engineer with 8 years of experience, I bring deep expertise in highly regulated KRITIS environments and scalable backend architectures. I stand for technical reliability, clean code, and solving complex challenges.",
+    "focusItems": [
+      "Enterprise backend architectures",
+      "KRITIS environments",
+      "AI-assisted workflows"
+    ],
+    "ctaProjects": "View projects",
+    "ctaContact": "Get in touch",
+    "availability": "Full-time · Available immediately",
+    "availabilitySince": "Since June 1, 2026",
+    "workPreference": "100% remote or Münster (Westphalia)"
+  },
+  "skills": {
+    "title": "Skills",
+    "subtitle": "Technology stack and methodologies from 8 years of enterprise software engineering.",
+    "categories": {
+      "backend": {
+        "title": "Backend Development & Architecture",
+        "items": ["Java (17/21)", "Spring Boot", "Kotlin", "Microservices", "REST APIs", "Hexagonal Architecture", "Spring Security"]
+      },
+      "cloud": {
+        "title": "Cloud, DevOps & Methodologies",
+        "items": ["OpenShift", "Docker", "Kubernetes", "CI/CD pipelines", "SQL", "Camunda BPMN"]
+      },
+      "leadership": {
+        "title": "Technical Leadership & Mentoring",
+        "items": ["Technical Management", "Enterprise Architecture Strategy", "Clean Code Principles", "Mentoring", "Scrum", "Kanban", "SAFe"]
+      },
+      "modern": {
+        "title": "Modern Focus",
+        "items": ["AI-Assisted Development Workflows"]
+      }
+    }
+  },
+  "lab": {
+    "title": "Tech Lab",
+    "subtitle": "No buzzwords — running processes: interactive simulations of my day-to-day work. Start them, watch them, inject failures.",
+    "agent": {
+      "title": "agentic-workflow.sim",
+      "description": "A multi-agent workflow the way I use it in AI-assisted development: a planner decomposes the task, tools execute, a reviewer verifies the result. Pick a scenario and start a run.",
+      "scenarioLabel": "Scenario",
+      "scenarios": {
+        "onboarding": "Onboard an institution",
+        "triage": "Triage a batch failure",
+        "irba": "Compute IRBA variant"
+      },
+      "run": "Run",
+      "reset": "Reset",
+      "status": { "idle": "idle", "running": "running", "done": "done" },
+      "nodes": {
+        "request": "Request",
+        "planner": "Planner",
+        "db": "SQL",
+        "rest": "REST",
+        "camunda": "Camunda",
+        "validator": "Validator",
+        "reviewer": "Reviewer"
+      }
+    },
+    "batch": {
+      "title": "nightly-batch.monitor",
+      "description": "Mock visualization of a nightly batch run the way core banking systems process data: records flow through processing stages, failing records land in the dead-letter queue and are automatically replayed.",
+      "start": "Start",
+      "pause": "Pause",
+      "inject": "Inject failure",
+      "reset": "Reset",
+      "stats": { "processed": "Processed", "errors": "Errors", "retries": "Retries", "throughput": "Throughput" },
+      "stages": ["Extract", "Validate", "Transform", "Post"],
+      "dlq": "Dead-letter queue",
+      "jobsTitle": "Nightly jobs",
+      "jobStatus": { "queued": "queued", "running": "running", "done": "done" },
+      "reducedMotion": "Animations are reduced per your system preference — the metrics still update."
+    }
+  },
+  "experience": {
+    "title": "Project Experience",
+    "subtitle": "Chronological overview of my projects and engagements — each project in detail on its own subpage.",
+    "viewProject": "Project details",
+    "role": "Role",
+    "tasks": "Tasks",
+    "highlights": "Highlights",
+    "techStack": "Tech stack",
+    "segments": "Project segments",
+    "period": "Period",
+    "current": "Current",
+    "visualizationPending": "Interactive technical visualization — coming soon."
+  },
+  "education": {
+    "title": "Education & Certifications",
+    "degree": "Bachelor of Science (B.Sc.) in Computer Science",
+    "institution": "University of Münster",
+    "year": "Graduated 2018",
+    "certificationsTitle": "Certifications",
+    "certificationsPlaceholder": "Further certifications available on request."
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Looking for reinforcement for your project? I look forward to hearing from you.",
+    "cta": "Send an email",
+    "availabilityLabel": "Availability",
+    "availability": "Full-time · Available immediately",
+    "locationLabel": "Work model",
+    "location": "100% remote or Münster (Westphalia)"
+  },
+  "footer": {
+    "imprint": "Imprint",
+    "privacy": "Privacy Policy",
+    "rights": "All rights reserved."
+  },
+  "legal": {
+    "imprintTitle": "Imprint",
+    "privacyTitle": "Privacy Policy"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "The requested page does not exist or has been moved."
+  }
+}

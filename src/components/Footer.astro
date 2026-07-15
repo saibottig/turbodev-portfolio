@@ -1,0 +1,27 @@
+---
+import { useTranslations, localizedPath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-zinc-200/60 dark:border-zinc-800/60">
+  <div
+    class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-zinc-500 sm:flex-row sm:px-6 dark:text-zinc-400"
+  >
+    <p>© {year} Tobias Woelk. {t('footer.rights')}</p>
+    <nav aria-label="Legal" class="flex gap-6">
+      <a href={localizedPath('imprint', lang)} class="transition hover:text-accent-600 dark:hover:text-accent-400">
+        {t('footer.imprint')}
+      </a>
+      <a href={localizedPath('privacy', lang)} class="transition hover:text-accent-600 dark:hover:text-accent-400">
+        {t('footer.privacy')}
+      </a>
+    </nav>
+  </div>
+</footer>

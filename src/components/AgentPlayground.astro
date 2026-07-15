@@ -1,0 +1,174 @@
+---
+import { Play, RotateCcw, Bot } from '@lucide/astro';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const scenarios = ['onboarding', 'triage', 'irba'] as const;
+
+// Graph geometry (viewBox 0 0 680 360); node boxes are 110×36, centered on (cx, cy).
+const nodes = [
+  { id: 'request', cx: 80, cy: 180 },
+  { id: 'planner', cx: 240, cy: 180 },
+  { id: 'db', cx: 430, cy: 52 },
+  { id: 'rest', cx: 430, cy: 138 },
+  { id: 'camunda', cx: 430, cy: 224 },
+  { id: 'validator', cx: 430, cy: 310 },
+  { id: 'reviewer', cx: 600, cy: 180 },
+];
+
+const edges = [
+  { id: 'request-planner', d: 'M 135 180 L 185 180' },
+  { id: 'planner-db', d: 'M 295 180 C 335 180, 335 52, 375 52' },
+  { id: 'planner-rest', d: 'M 295 180 C 335 180, 335 138, 375 138' },
+  { id: 'planner-camunda', d: 'M 295 180 C 335 180, 335 224, 375 224' },
+  { id: 'planner-validator', d: 'M 295 180 C 335 180, 335 310, 375 310' },
+  { id: 'db-reviewer', d: 'M 485 52 C 525 52, 525 180, 545 180' },
+  { id: 'rest-reviewer', d: 'M 485 138 C 525 138, 525 180, 545 180' },
+  { id: 'camunda-reviewer', d: 'M 485 224 C 525 224, 525 180, 545 180' },
+  { id: 'validator-reviewer', d: 'M 485 310 C 525 310, 525 180, 545 180' },
+];
+---
+
+<div
+  id="agent-playground"
+  class="hud-frame rounded-xl border border-zinc-800 bg-zinc-950 p-5 sm:p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h3 class="flex items-center gap-2 font-mono text-sm font-semibold text-accent-400">
+      <Bot class="size-4" aria-hidden="true" />
+      {t('lab.agent.title')}
+    </h3>
+    <span
+      data-status
+      data-idle={t('lab.agent.status.idle')}
+      data-running={t('lab.agent.status.running')}
+      data-done={t('lab.agent.status.done')}
+      class="rounded-full border border-zinc-600 bg-zinc-800/60 px-2.5 py-0.5 font-mono text-xs text-zinc-400"
+      role="status">{t('lab.agent.status.idle')}</span
+    >
+  </div>
+
+  <p class="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">{t('lab.agent.description')}</p>
+
+  <div class="mt-5 flex flex-wrap items-center gap-2">
+    <span class="mr-1 font-mono text-xs tracking-wide text-zinc-500 uppercase">{t('lab.agent.scenarioLabel')}</span>
+    {
+      scenarios.map((scenario, i) => (
+        <button
+          type="button"
+          data-scenario={scenario}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class:list={[
+            'rounded-md border px-3 py-1.5 font-mono text-xs transition hover:border-accent-400/60 hover:text-accent-300',
+            i === 0 ? 'border-accent-400/60 bg-accent-400/10 text-accent-300' : 'border-zinc-700 text-zinc-400',
+          ]}
+        >
+          {t(`lab.agent.scenarios.${scenario}`)}
+        </button>
+      ))
+    }
+    <span class="grow"></span>
+    <button
+      type="button"
+      data-run
+      class="inline-flex items-center gap-1.5 rounded-md bg-accent-500 px-3.5 py-1.5 font-mono text-xs font-semibold text-zinc-950 transition hover:bg-accent-400 disabled:cursor-not-allowed disabled:opacity-40"
+    >
+      <Play class="size-3.5" aria-hidden="true" />
+      {t('lab.agent.run')}
+    </button>
+    <button
+      type="button"
+      data-reset
+      class="inline-flex items-center gap-1.5 rounded-md border border-zinc-700 px-3.5 py-1.5 font-mono text-xs text-zinc-400 transition hover:border-zinc-500 hover:text-zinc-200"
+    >
+      <RotateCcw class="size-3.5" aria-hidden="true" />
+      {t('lab.agent.reset')}
+    </button>
+  </div>
+
+  <div class="mt-5 grid gap-4 lg:grid-cols-2">
+    <svg
+      viewBox="0 0 680 360"
+      class="w-full rounded-lg border border-zinc-800/80 bg-zinc-900/50"
+      role="img"
+      aria-label="Agent workflow graph"
+    >
+      {edges.map((edge) => <path data-edge={edge.id} d={edge.d} class="pg-edge" />)}
+      {
+        nodes.map((node) => (
+          <g data-node={node.id} class="pg-node">
+            <rect x={node.cx - 55} y={node.cy - 18} width="110" height="36" rx="8" />
+            <text x={node.cx} y={node.cy + 4} text-anchor="middle">
+              {t(`lab.agent.nodes.${node.id}`)}
+            </text>
+          </g>
+        ))
+      }
+    </svg>
+
+    <div
+      data-log
+      class="h-56 overflow-y-auto rounded-lg border border-zinc-800/80 bg-zinc-900/50 p-3.5 font-mono text-[13px] leading-relaxed lg:h-auto lg:max-h-[360px]"
+      aria-live="polite"
+      aria-label="Agent log"
+    >
+    </div>
+  </div>
+</div>
+
+<style>
+  .pg-edge {
+    fill: none;
+    stroke: #3f3f46;
+    stroke-width: 1.5;
+    opacity: 0.6;
+    transition:
+      stroke 0.3s,
+      opacity 0.3s;
+  }
+  .pg-edge.is-active {
+    stroke: #22d3ee;
+    opacity: 1;
+  }
+  .pg-node rect {
+    fill: #18181b;
+    stroke: #3f3f46;
+    stroke-width: 1.5;
+    transition:
+      stroke 0.3s,
+      fill 0.3s;
+  }
+  .pg-node text {
+    fill: #a1a1aa;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+    transition: fill 0.3s;
+  }
+  .pg-node.is-active rect {
+    stroke: #22d3ee;
+    fill: #083344;
+  }
+  .pg-node.is-active text {
+    fill: #e4e4e7;
+  }
+  .pg-node.is-done rect {
+    stroke: #10b981;
+  }
+  .pg-node.is-done text {
+    fill: #d4d4d8;
+  }
+</style>
+
+<script>
+  import { initAgentPlayground } from '../scripts/agent-playground';
+
+  const el = document.getElementById('agent-playground');
+  if (el) initAgentPlayground(el);
+</script>

@@ -1,0 +1,78 @@
+---
+import { ArrowDown, Mail } from '@lucide/astro';
+import AvailabilityBadge from './AvailabilityBadge.astro';
+import { useTranslations, useTranslationList, localizedPath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const tl = useTranslationList(lang);
+const home = localizedPath('home', lang);
+---
+
+<section class="relative overflow-hidden">
+  <!-- Decorative Three.js background -->
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    <canvas id="hero-canvas" class="h-full w-full"></canvas>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-zinc-50 dark:to-zinc-950"
+    >
+    </div>
+  </div>
+
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-24 sm:px-6 md:py-32">
+    <AvailabilityBadge lang={lang} />
+
+    <div class="max-w-3xl">
+      <p class="font-mono text-sm text-zinc-500 dark:text-zinc-400">
+        <span class="text-accent-600 dark:text-accent-400">~/tobias-woelk</span> $ whoami
+      </p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl md:text-6xl dark:text-zinc-50">
+        {t('hero.name')}<span class="cursor-blink ml-2 inline-block h-[0.85em] w-[0.45em] translate-y-[0.08em] bg-accent-500 dark:bg-accent-400" aria-hidden="true"></span>
+      </h1>
+      <p class="mt-4 text-lg font-semibold text-zinc-700 sm:text-xl dark:text-zinc-300">
+        {t('hero.role')}
+      </p>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+        {t('hero.pitch')}
+      </p>
+    </div>
+
+    <ul class="flex flex-wrap gap-2" aria-label="Focus">
+      {
+        tl('hero.focusItems').map((item) => (
+          <li class="rounded-md border border-accent-500/25 bg-accent-500/5 px-3 py-1.5 font-mono text-xs font-medium text-accent-700 sm:text-sm dark:bg-accent-400/5 dark:text-accent-300">
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex flex-wrap gap-3">
+      <a
+        href={`${home}#experience`}
+        class="inline-flex items-center gap-2 rounded-lg bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-accent-600/20 transition hover:bg-accent-500 dark:bg-accent-500 dark:text-zinc-950 dark:hover:bg-accent-400"
+      >
+        {t('hero.ctaProjects')}
+        <ArrowDown class="size-4" aria-hidden="true" />
+      </a>
+      <a
+        href={`${home}#contact`}
+        class="inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white/60 px-5 py-2.5 text-sm font-semibold text-zinc-800 transition hover:border-accent-500/50 hover:text-accent-700 dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-200 dark:hover:border-accent-400/50 dark:hover:text-accent-300"
+      >
+        <Mail class="size-4" aria-hidden="true" />
+        {t('hero.ctaContact')}
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initHeroScene } from '../scripts/hero-scene';
+
+  const canvas = document.getElementById('hero-canvas');
+  if (canvas instanceof HTMLCanvasElement) initHeroScene(canvas);
+</script>

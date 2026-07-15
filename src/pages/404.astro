@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations, localizedPath, routes } from '../i18n';
+
+const lang = 'de';
+const t = useTranslations(lang);
+const alternates = { de: routes.home.de, en: routes.home.en };
+---
+
+<BaseLayout lang={lang} alternates={alternates} title={`404 — ${t('notFound.title')}`}>
+  <div class="mx-auto flex max-w-3xl flex-col items-start gap-4 px-4 py-32 sm:px-6">
+    <p class="font-mono text-6xl font-bold text-accent-600 dark:text-accent-400">404</p>
+    <h1 class="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+      {t('notFound.title')} / Page not found
+    </h1>
+    <p class="text-zinc-600 dark:text-zinc-400">{t('notFound.message')}</p>
+    <a
+      href={localizedPath('home', lang)}
+      class="mt-2 inline-flex rounded-lg bg-accent-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-500 dark:bg-accent-500 dark:text-zinc-950 dark:hover:bg-accent-400"
+    >
+      {t('nav.backToHome')} / Back to home
+    </a>
+  </div>
+</BaseLayout>

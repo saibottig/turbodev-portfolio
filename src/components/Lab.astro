@@ -1,0 +1,24 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import AgentPlayground from './AgentPlayground.astro';
+import BatchMonitor from './BatchMonitor.astro';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="lab" class="scroll-mt-20 border-y border-zinc-200/60 bg-zinc-100/40 dark:border-zinc-800/60 dark:bg-zinc-900/20">
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <SectionHeading index="02" title={t('lab.title')} subtitle={t('lab.subtitle')} />
+
+    <div class="mt-10 space-y-6">
+      <AgentPlayground lang={lang} />
+      <BatchMonitor lang={lang} />
+    </div>
+  </div>
+</section>

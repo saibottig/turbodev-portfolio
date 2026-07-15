@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from './Hero.astro';
+import SkillsMatrix from './SkillsMatrix.astro';
+import Lab from './Lab.astro';
+import Timeline from './Timeline.astro';
+import Education from './Education.astro';
+import Contact from './Contact.astro';
+import { routes, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const alternates = { de: routes.home.de, en: routes.home.en };
+---
+
+<BaseLayout lang={lang} alternates={alternates}>
+  <Hero lang={lang} />
+  <SkillsMatrix lang={lang} />
+  <Lab lang={lang} />
+  <Timeline lang={lang} />
+  <Education lang={lang} />
+  <Contact lang={lang} />
+</BaseLayout>

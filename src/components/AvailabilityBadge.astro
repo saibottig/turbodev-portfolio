@@ -1,0 +1,27 @@
+---
+import { MapPin } from '@lucide/astro';
+import { useTranslations, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="flex flex-wrap items-center gap-3">
+  <span
+    class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400"
+  >
+    <span class="size-2 rounded-full bg-emerald-500 motion-safe:animate-pulse-dot" aria-hidden="true"></span>
+    {t('hero.availability')}
+    <span class="hidden text-emerald-600/70 sm:inline dark:text-emerald-500/70">· {t('hero.availabilitySince')}</span>
+  </span>
+  <span
+    class="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white/60 px-3.5 py-1.5 text-sm font-medium text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-300"
+  >
+    <MapPin class="size-3.5 text-accent-600 dark:text-accent-400" aria-hidden="true" />
+    {t('hero.workPreference')}
+  </span>
+</div>
