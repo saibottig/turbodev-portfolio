@@ -1,0 +1,153 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useTranslations, localizedPath, routes, type Lang, type RouteId } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  kind: Extract<RouteId, 'imprint' | 'privacy'>;
+}
+
+const { lang, kind } = Astro.props;
+const t = useTranslations(lang);
+const alternates = { de: routes[kind].de, en: routes[kind].en };
+const title = `${t(`legal.${kind}Title`)} — Tobias Woelk`;
+
+// GDPR placeholder copy. Fields marked [TODO] must be completed before go-live.
+const sections: Record<'imprint' | 'privacy', Record<Lang, { heading: string; body: string[] }[]>> = {
+  imprint: {
+    de: [
+      {
+        heading: 'Angaben gemäß § 5 DDG',
+        body: [
+          'Tobias Woelk',
+          '[TODO: Straße und Hausnummer]',
+          '[TODO: PLZ] Münster',
+          'Deutschland',
+        ],
+      },
+      {
+        heading: 'Kontakt',
+        body: ['E-Mail: [TODO: E-Mail-Adresse]', 'Telefon: [TODO: Telefonnummer]'],
+      },
+      {
+        heading: 'Umsatzsteuer-ID',
+        body: ['Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [TODO: USt-IdNr.]'],
+      },
+      {
+        heading: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+        body: ['Tobias Woelk, Anschrift wie oben.'],
+      },
+    ],
+    en: [
+      {
+        heading: 'Information pursuant to § 5 DDG (German Digital Services Act)',
+        body: ['Tobias Woelk', '[TODO: street and number]', '[TODO: postal code] Münster', 'Germany'],
+      },
+      {
+        heading: 'Contact',
+        body: ['Email: [TODO: email address]', 'Phone: [TODO: phone number]'],
+      },
+      {
+        heading: 'VAT ID',
+        body: ['VAT identification number pursuant to § 27a UStG: [TODO: VAT ID]'],
+      },
+      {
+        heading: 'Responsible for content pursuant to § 18 (2) MStV',
+        body: ['Tobias Woelk, address as above.'],
+      },
+    ],
+  },
+  privacy: {
+    de: [
+      {
+        heading: '1. Verantwortlicher',
+        body: [
+          'Verantwortlicher im Sinne der DSGVO ist: Tobias Woelk, [TODO: Anschrift], E-Mail: [TODO: E-Mail-Adresse].',
+        ],
+      },
+      {
+        heading: '2. Hosting',
+        body: [
+          'Diese Website wird über GitHub Pages (GitHub, Inc.) gehostet. Beim Aufruf der Website verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Zeitpunkt des Zugriffs, User-Agent) in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der sicheren Bereitstellung der Website).',
+        ],
+      },
+      {
+        heading: '3. Keine Cookies, kein Tracking',
+        body: [
+          'Diese Website setzt keine Cookies zu Analyse- oder Marketingzwecken ein und verwendet keine Tracking-Dienste. Die Farbschema-Einstellung wird ausschließlich lokal in Ihrem Browser (localStorage) gespeichert und nicht übertragen.',
+        ],
+      },
+      {
+        heading: '4. Kontaktaufnahme',
+        body: [
+          'Wenn Sie mich per E-Mail kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. b DSGVO) und gelöscht, sobald sie nicht mehr erforderlich sind.',
+        ],
+      },
+      {
+        heading: '5. Ihre Rechte',
+        body: [
+          'Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch (Art. 15–21 DSGVO) und das Recht auf Beschwerde bei einer Aufsichtsbehörde (Art. 77 DSGVO).',
+        ],
+      },
+    ],
+    en: [
+      {
+        heading: '1. Controller',
+        body: [
+          'The controller within the meaning of the GDPR is: Tobias Woelk, [TODO: address], email: [TODO: email address].',
+        ],
+      },
+      {
+        heading: '2. Hosting',
+        body: [
+          'This website is hosted on GitHub Pages (GitHub, Inc.). When you visit the site, the hosting provider processes technically necessary data (e.g. IP address, time of access, user agent) in server log files. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in securely operating the website).',
+        ],
+      },
+      {
+        heading: '3. No cookies, no tracking',
+        body: [
+          'This website does not use cookies for analytics or marketing purposes and does not employ any tracking services. Your color scheme preference is stored solely in your browser (localStorage) and is never transmitted.',
+        ],
+      },
+      {
+        heading: '4. Contact',
+        body: [
+          'If you contact me by email, your details are processed to handle the inquiry (Art. 6(1)(b) GDPR) and deleted once no longer required.',
+        ],
+      },
+      {
+        heading: '5. Your rights',
+        body: [
+          'You have the right to access, rectification, erasure, restriction of processing, data portability, and objection (Art. 15–21 GDPR), as well as the right to lodge a complaint with a supervisory authority (Art. 77 GDPR).',
+        ],
+      },
+    ],
+  },
+};
+---
+
+<BaseLayout lang={lang} alternates={alternates} title={title}>
+  <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <a
+      href={localizedPath('home', lang)}
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 transition hover:text-accent-600 dark:text-zinc-400 dark:hover:text-accent-400"
+    >
+      <ArrowLeft class="size-4" aria-hidden="true" />
+      {t('nav.backToHome')}
+    </a>
+    <h1 class="mt-6 text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+      {t(`legal.${kind}Title`)}
+    </h1>
+    {
+      sections[kind][lang].map((section) => (
+        <section class="mt-8">
+          <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{section.heading}</h2>
+          {section.body.map((paragraph) => (
+            <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{paragraph}</p>
+          ))}
+        </section>
+      ))
+    }
+  </article>
+</BaseLayout>

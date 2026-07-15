@@ -1,0 +1,50 @@
+---
+import { Server, Cloud, Users, Sparkles } from '@lucide/astro';
+import SectionHeading from './SectionHeading.astro';
+import { useTranslations, useTranslationList, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const tl = useTranslationList(lang);
+
+const categories = [
+  { key: 'backend', Icon: Server },
+  { key: 'cloud', Icon: Cloud },
+  { key: 'leadership', Icon: Users },
+  { key: 'modern', Icon: Sparkles },
+] as const;
+---
+
+<section id="skills" class="scroll-mt-20">
+  <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <SectionHeading title={t('skills.title')} subtitle={t('skills.subtitle')} />
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      {
+        categories.map(({ key, Icon }) => (
+          <article class="group rounded-xl border border-zinc-200 bg-white/60 p-6 transition hover:border-accent-500/40 hover:shadow-lg hover:shadow-accent-500/5 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-accent-400/40">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex size-10 items-center justify-center rounded-lg bg-accent-500/10 text-accent-600 transition group-hover:bg-accent-500/20 dark:text-accent-400">
+                <Icon class="size-5" aria-hidden="true" />
+              </span>
+              <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                {t(`skills.categories.${key}.title`)}
+              </h3>
+            </div>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {tl(`skills.categories.${key}.items`).map((item) => (
+                <li class="rounded-md border border-zinc-200 bg-zinc-100/80 px-2.5 py-1 font-mono text-xs text-zinc-700 transition hover:border-accent-500/50 hover:text-accent-700 sm:text-[0.8125rem] dark:border-zinc-700/80 dark:bg-zinc-800/60 dark:text-zinc-300 dark:hover:border-accent-400/50 dark:hover:text-accent-300">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

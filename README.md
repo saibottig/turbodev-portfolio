@@ -1,49 +1,41 @@
-# Vibe Coding Platform
+# Tobias Woelk — Portfolio
 
-An end-to-end coding platform where users enter text prompts and an AI agent generates full-stack applications in a sandboxed environment with live preview, file explorer, and command logs.
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?demo-description=A+full-stack+coding+platform+built+with+Vercel%27s+AI+Cloud%2C+AI+SDK%2C+and+Next.js.&demo-image=https%3A%2F%2Fassets.vercel.com%2Fimage%2Fupload%2Fv1754588832%2FOSSvibecodingplatform%2Fscreenshot.png&demo-title=Vibe+Coding+Platform&demo-url=https%3A%2F%2Fvercel.fyi%2Fvibes&project-name=Vibe+Coding+Platform&repository-name=vibe-coding-platform&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fexamples%2Ftree%2Fmain%2Fapps%2Fvibe-coding-platform&from=vibe-coding-platform-app)
+Bilingual (DE/EN) portfolio website for Tobias Woelk, Senior Software Engineer / Technical Lead / IT Consultant. Built with [Astro](https://astro.build), Tailwind CSS 4, and Three.js.
 
 ## Features
 
-- Multi-model support via AI Gateway (Claude, GPT, Grok)
-- Secure code execution with Vercel Sandbox
-- Real-time live preview of generated apps
-- File explorer for browsing project files
-- Command logs and error monitoring
-- One-click deploy to Vercel
+- 🇩🇪/🇬🇧 JSON-based i18n — German at `/`, English at `/en/`, with `hreflang` alternates and a page-preserving language toggle
+- 🌗 Dark engineering aesthetic with light mode (system preference + manual toggle)
+- 🕸️ Decorative Three.js particle-network hero (respects `prefers-reduced-motion`, degrades gracefully without WebGL)
+- 🗂️ Chronological project timeline; each project has a subpage with a Three.js visualization scaffold (project-specific scenes TBD)
+- ♿ Accessibility: skip link, semantic landmarks, keyboard focus styles, ARIA labels
+- 🔍 SEO: canonical URLs, Open Graph, JSON-LD Person schema, sitemap, robots.txt
+- ⚡ Fully static output, self-hosted fonts, no external requests at runtime
 
-## Tech Stack
-
-- [Next.js](https://nextjs.org) with Turbopack
-- [AI SDK](https://ai-sdk.dev) v6
-- [Vercel AI Gateway](https://vercel.com/docs/ai-gateway)
-- [Vercel Sandbox](https://vercel.com/docs/vercel-sandbox)
-- [Tailwind CSS](https://tailwindcss.com)
-- [shadcn/ui](https://ui.shadcn.com)
-
-## Getting Started
-
-### Run Locally
+## Development
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev        # http://localhost:4321/turbodev-portfolio
+pnpm build      # static build into dist/
+pnpm preview    # preview the production build
+pnpm check      # astro type check
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Content
 
-## Supported Models
+- Copy/translations: `src/i18n/de.json`, `src/i18n/en.json`
+- Project/experience data: `src/data/projects.ts`
+- Per-project Three.js scenes: register builders in `src/scripts/project-scene.ts` (`sceneBuilders`)
+- Legal placeholders: `src/components/LegalPage.astro` — complete all `[TODO]` fields before go-live
+- Contact email: `src/components/Contact.astro`
 
-- Claude Opus 4.6
-- Claude Sonnet 4.6
-- GPT-5.3 Codex
-- Grok 4.1 Reasoning
+## Deployment (GitHub Pages)
 
-## Deploy
+Pushes to `main` deploy automatically via `.github/workflows/deploy.yml`.
 
-Click the deploy button above or run:
+One-time setup: in the repository settings, set **Settings → Pages → Source** to **GitHub Actions**.
 
-```bash
-vc deploy
-```
+The site is built for `https://saibottig.github.io/turbodev-portfolio`. For a custom domain, set the
+`SITE` and `BASE` environment variables at build time (see `astro.config.mjs`), e.g.
+`SITE=https://example.com BASE=/ pnpm build`.

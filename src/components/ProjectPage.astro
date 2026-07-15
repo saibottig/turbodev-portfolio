@@ -1,0 +1,116 @@
+---
+import { ArrowLeft, Building2, CalendarRange, CheckCircle2, Star, GitBranch } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectVisualization from './ProjectVisualization.astro';
+import type { Project } from '../data/projects';
+import { useTranslations, localizedPath, routes, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const alternates = {
+  de: `${routes.project.de}${project.slug}/`,
+  en: `${routes.project.en}${project.slug}/`,
+};
+const title = `${project.company[lang]} — ${t('meta.title')}`;
+---
+
+<BaseLayout lang={lang} alternates={alternates} title={title} description={project.summary[lang]}>
+  <article class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+    <a
+      href={localizedPath('home', lang) + '#experience'}
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-500 transition hover:text-accent-600 dark:text-zinc-400 dark:hover:text-accent-400"
+    >
+      <ArrowLeft class="size-4" aria-hidden="true" />
+      {t('nav.experience')}
+    </a>
+
+    <header class="mt-6">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <h1 class="flex items-center gap-2.5 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
+          <Building2 class="size-7 text-accent-600 dark:text-accent-400" aria-hidden="true" />
+          {project.company[lang]}
+        </h1>
+        <p class="inline-flex items-center gap-1.5 font-mono text-sm text-zinc-500 dark:text-zinc-400">
+          <CalendarRange class="size-4" aria-hidden="true" />
+          {project.period}
+        </p>
+      </div>
+      <p class="mt-2 text-lg font-semibold text-accent-700 dark:text-accent-300">{project.role[lang]}</p>
+      <p class="mt-4 leading-relaxed text-zinc-600 dark:text-zinc-400">{project.summary[lang]}</p>
+    </header>
+
+    <div class="mt-8">
+      <ProjectVisualization lang={lang} sceneId={project.sceneId} />
+    </div>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{t('experience.tasks')}</h2>
+      <ul class="mt-4 space-y-3">
+        {
+          project.tasks[lang].map((task) => (
+            <li class="flex gap-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <CheckCircle2 class="mt-0.5 size-4 shrink-0 text-accent-600 dark:text-accent-400" aria-hidden="true" />
+              {task}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      project.segments && (
+        <section class="mt-10">
+          <h2 class="flex items-center gap-2 text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+            <GitBranch class="size-5 text-accent-600 dark:text-accent-400" aria-hidden="true" />
+            {t('experience.segments')}
+          </h2>
+          <ol class="mt-5 space-y-4 border-l border-zinc-200 pl-5 dark:border-zinc-800">
+            {project.segments.map((segment) => (
+              <li>
+                <h3 class="flex flex-wrap items-baseline gap-x-3 font-semibold text-zinc-800 dark:text-zinc-200">
+                  {segment.name[lang]}
+                  <span class="font-mono text-xs font-normal text-zinc-500 dark:text-zinc-400">{segment.period}</span>
+                </h3>
+                <p class="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{segment.focus[lang]}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      project.highlights && (
+        <section class="mt-10">
+          <h2 class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{t('experience.highlights')}</h2>
+          <ul class="mt-4 space-y-3">
+            {project.highlights[lang].map((highlight) => (
+              <li class="flex gap-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                <Star class="mt-0.5 size-4 shrink-0 text-amber-500" aria-hidden="true" />
+                {highlight}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="mt-10">
+      <h2 class="text-xl font-semibold text-zinc-900 dark:text-zinc-100">{t('experience.techStack')}</h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {
+          project.tech.map((tag) => (
+            <li class="rounded-md border border-zinc-200 bg-zinc-100/80 px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-zinc-700/80 dark:bg-zinc-800/60 dark:text-zinc-300">
+              {tag}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</BaseLayout>
