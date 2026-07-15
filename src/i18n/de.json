@@ -6,6 +6,7 @@
   },
   "nav": {
     "skills": "Skills",
+    "lab": "Tech-Lab",
     "experience": "Projekterfahrung",
     "education": "Ausbildung",
     "contact": "Kontakt",
@@ -17,7 +18,6 @@
     "backToHome": "Zurück zur Startseite"
   },
   "hero": {
-    "greeting": "Hallo, ich bin",
     "name": "Tobias Woelk",
     "role": "Senior Software Engineer / Technical Lead / IT Consultant",
     "pitch": "Als Senior Software Engineer mit 8 Jahren Erfahrung bringe ich tiefgreifende Expertise in hochregulierten KRITIS-Umfeldern und skalierbaren Backend-Architekturen mit. Ich stehe für technische Verlässlichkeit, Clean Code und die Lösung komplexer Herausforderungen.",
@@ -52,6 +52,46 @@
         "title": "Moderner Fokus",
         "items": ["AI-gestützte Entwicklungs-Workflows"]
       }
+    }
+  },
+  "lab": {
+    "title": "Tech-Lab",
+    "subtitle": "Keine Buzzwords — laufende Prozesse: interaktive Simulationen aus meinem Arbeitsalltag. Starten, beobachten, Fehler injizieren.",
+    "agent": {
+      "title": "agentic-workflow.sim",
+      "description": "Ein Multi-Agenten-Workflow, wie ich ihn in AI-gestützten Entwicklungsprozessen einsetze: Ein Planner zerlegt die Aufgabe, Tools führen aus, ein Reviewer prüft das Ergebnis. Szenario wählen und Lauf starten.",
+      "scenarioLabel": "Szenario",
+      "scenarios": {
+        "onboarding": "Institut onboarden",
+        "triage": "Batch-Fehler analysieren",
+        "irba": "IRBA-Variante berechnen"
+      },
+      "run": "Ausführen",
+      "reset": "Zurücksetzen",
+      "status": { "idle": "bereit", "running": "läuft", "done": "fertig" },
+      "nodes": {
+        "request": "Anfrage",
+        "planner": "Planner",
+        "db": "SQL",
+        "rest": "REST",
+        "camunda": "Camunda",
+        "validator": "Validator",
+        "reviewer": "Reviewer"
+      }
+    },
+    "batch": {
+      "title": "nightly-batch.monitor",
+      "description": "Mock-Visualisierung einer nächtlichen Batch-Verarbeitung, wie sie in Kernbanksystemen läuft: Datensätze durchlaufen Verarbeitungsstationen, fehlerhafte Sätze landen in der Dead-Letter-Queue und werden automatisch erneut eingespielt.",
+      "start": "Start",
+      "pause": "Pause",
+      "inject": "Fehler injizieren",
+      "reset": "Zurücksetzen",
+      "stats": { "processed": "Verarbeitet", "errors": "Fehler", "retries": "Retries", "throughput": "Durchsatz" },
+      "stages": ["Extract", "Validate", "Transform", "Post"],
+      "dlq": "Dead-Letter-Queue",
+      "jobsTitle": "Nightly Jobs",
+      "jobStatus": { "queued": "wartet", "running": "läuft", "done": "fertig" },
+      "reducedMotion": "Animationen sind gemäß Ihrer Systemeinstellung reduziert — die Kennzahlen aktualisieren sich weiterhin."
     }
   },
   "experience": {

@@ -12,9 +12,9 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section id="experience" class="scroll-mt-20 border-y border-zinc-200/60 bg-zinc-100/40 dark:border-zinc-800/60 dark:bg-zinc-900/20">
+<section id="experience" class="scroll-mt-20">
   <div class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-    <SectionHeading title={t('experience.title')} subtitle={t('experience.subtitle')} />
+    <SectionHeading index="03" title={t('experience.title')} subtitle={t('experience.subtitle')} />
 
     <ol class="mt-12">
       {projects.map((project) => <TimelineCard lang={lang} project={project} />)}

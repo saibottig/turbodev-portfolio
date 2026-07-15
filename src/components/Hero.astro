@@ -27,9 +27,11 @@ const home = localizedPath('home', lang);
     <AvailabilityBadge lang={lang} />
 
     <div class="max-w-3xl">
-      <p class="font-mono text-sm text-accent-600 dark:text-accent-400">{t('hero.greeting')}</p>
+      <p class="font-mono text-sm text-zinc-500 dark:text-zinc-400">
+        <span class="text-accent-600 dark:text-accent-400">~/tobias-woelk</span> $ whoami
+      </p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl md:text-6xl dark:text-zinc-50">
-        {t('hero.name')}
+        {t('hero.name')}<span class="cursor-blink ml-2 inline-block h-[0.85em] w-[0.45em] translate-y-[0.08em] bg-accent-500 dark:bg-accent-400" aria-hidden="true"></span>
       </h1>
       <p class="mt-4 text-lg font-semibold text-zinc-700 sm:text-xl dark:text-zinc-300">
         {t('hero.role')}

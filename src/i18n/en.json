@@ -6,6 +6,7 @@
   },
   "nav": {
     "skills": "Skills",
+    "lab": "Tech Lab",
     "experience": "Experience",
     "education": "Education",
     "contact": "Contact",
@@ -17,7 +18,6 @@
     "backToHome": "Back to home"
   },
   "hero": {
-    "greeting": "Hi, I'm",
     "name": "Tobias Woelk",
     "role": "Senior Software Engineer / Technical Lead / IT Consultant",
     "pitch": "As a Senior Software Engineer with 8 years of experience, I bring deep expertise in highly regulated KRITIS environments and scalable backend architectures. I stand for technical reliability, clean code, and solving complex challenges.",
@@ -52,6 +52,46 @@
         "title": "Modern Focus",
         "items": ["AI-Assisted Development Workflows"]
       }
+    }
+  },
+  "lab": {
+    "title": "Tech Lab",
+    "subtitle": "No buzzwords — running processes: interactive simulations of my day-to-day work. Start them, watch them, inject failures.",
+    "agent": {
+      "title": "agentic-workflow.sim",
+      "description": "A multi-agent workflow the way I use it in AI-assisted development: a planner decomposes the task, tools execute, a reviewer verifies the result. Pick a scenario and start a run.",
+      "scenarioLabel": "Scenario",
+      "scenarios": {
+        "onboarding": "Onboard an institution",
+        "triage": "Triage a batch failure",
+        "irba": "Compute IRBA variant"
+      },
+      "run": "Run",
+      "reset": "Reset",
+      "status": { "idle": "idle", "running": "running", "done": "done" },
+      "nodes": {
+        "request": "Request",
+        "planner": "Planner",
+        "db": "SQL",
+        "rest": "REST",
+        "camunda": "Camunda",
+        "validator": "Validator",
+        "reviewer": "Reviewer"
+      }
+    },
+    "batch": {
+      "title": "nightly-batch.monitor",
+      "description": "Mock visualization of a nightly batch run the way core banking systems process data: records flow through processing stages, failing records land in the dead-letter queue and are automatically replayed.",
+      "start": "Start",
+      "pause": "Pause",
+      "inject": "Inject failure",
+      "reset": "Reset",
+      "stats": { "processed": "Processed", "errors": "Errors", "retries": "Retries", "throughput": "Throughput" },
+      "stages": ["Extract", "Validate", "Transform", "Post"],
+      "dlq": "Dead-letter queue",
+      "jobsTitle": "Nightly jobs",
+      "jobStatus": { "queued": "queued", "running": "running", "done": "done" },
+      "reducedMotion": "Animations are reduced per your system preference — the metrics still update."
     }
   },
   "experience": {
