@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages project site by default; override via env for a custom domain,
-// e.g. SITE=https://tobiaswoelk.de BASE=/
-const site = process.env.SITE ?? 'https://saibottig.github.io';
-const base = process.env.BASE ?? '/turbodev-portfolio';
+// Custom domain by default; override via env, e.g. to build for the
+// github.io project URL: SITE=https://saibottig.github.io BASE=/turbodev-portfolio
+const site = process.env.SITE ?? 'https://tobiaswoelk.io';
+const base = process.env.BASE ?? '/';
 
 export default defineConfig({
   site,

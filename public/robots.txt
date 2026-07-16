@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://saibottig.github.io/turbodev-portfolio/sitemap-index.xml
+Sitemap: https://tobiaswoelk.io/sitemap-index.xml
