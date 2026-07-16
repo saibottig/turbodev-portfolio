@@ -16,7 +16,7 @@ Bilingual (DE/EN) portfolio website for Tobias Woelk, Senior Software Engineer /
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:4321
+pnpm dev        # http://localhost:4321/turbodev-portfolio
 pnpm build      # static build into dist/
 pnpm preview    # preview the production build
 pnpm check      # astro type check
@@ -32,10 +32,10 @@ pnpm check      # astro type check
 
 ## Deployment (GitHub Pages)
 
-Pushes to `main` deploy automatically via `.github/workflows/deploy.yml` to the custom domain
-**https://tobiaswoelk.io** (bound via `public/CNAME` and the repository's Pages settings;
-**Settings → Pages → Source** must be **GitHub Actions**).
+Pushes to `main` deploy automatically via `.github/workflows/deploy.yml`.
 
-To build for a different origin, set the `SITE` and `BASE` environment variables at build time
-(see `astro.config.mjs`), e.g. for the github.io project URL:
-`SITE=https://saibottig.github.io BASE=/turbodev-portfolio pnpm build`.
+One-time setup: in the repository settings, set **Settings → Pages → Source** to **GitHub Actions**.
+
+The site is built for `https://saibottig.github.io/turbodev-portfolio`. For a custom domain, set the
+`SITE` and `BASE` environment variables at build time (see `astro.config.mjs`), e.g.
+`SITE=https://example.com BASE=/ pnpm build`.
